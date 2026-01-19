@@ -1,4 +1,29 @@
-import { Prediction } from '../types';
+import { Prediction, StockDataPoint } from '../types';
+
+// Helper to generate realistic intraday price data
+const generatePriceData = (basePrice: number, volatility: number, trend: number): StockDataPoint[] => {
+  const data: StockDataPoint[] = [];
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const hours = ['9:30', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
+
+  let currentPrice = basePrice;
+
+  days.forEach((day) => {
+    hours.forEach((hour) => {
+      // Add trend and random volatility
+      const change = (Math.random() - 0.5) * volatility + trend;
+      currentPrice += change;
+
+      data.push({
+        date: day,
+        time: `${day} ${hour}`,
+        price: currentPrice
+      });
+    });
+  });
+
+  return data;
+};
 
 export const mockPredictions: Prediction[] = [
   {
@@ -27,11 +52,42 @@ export const mockPredictions: Prediction[] = [
       { title: 'Regulatory clarity improves sentiment', source: 'TheBlock', timeAgo: '8h' },
     ],
     comments: [
-      { id: '1', author: 'CryptoTrader', text: 'Looking bullish! The ETF inflows are a strong indicator.', timeAgo: '1h', votes: 12 },
-      { id: '2', author: 'MarketWatcher', text: 'I think we might see some consolidation before the next leg up.', timeAgo: '3h', votes: 5 },
-      { id: '3', author: 'BTCMaxi', text: 'Historical data suggests we are in accumulation phase. Long term bullish.', timeAgo: '5h', votes: 8 },
+      {
+        id: '1',
+        author: 'CryptoTrader',
+        text: 'Looking bullish! The ETF inflows are a strong indicator. I predict 5-10% up by Wednesday.',
+        timeAgo: '1h',
+        votes: 12,
+        replies: [
+          { id: '1-1', author: 'BTCBull', text: 'Agreed! The momentum is clearly building.', timeAgo: '45m', votes: 3 },
+          { id: '1-2', author: 'SkepticalTrader', text: 'But what about the regulatory concerns? Could dampen the rally.', timeAgo: '30m', votes: 1 },
+        ]
+      },
+      {
+        id: '2',
+        author: 'MarketWatcher',
+        text: 'I think we might see some consolidation before the next leg up. Expecting 1-2% movement by Friday.',
+        timeAgo: '3h',
+        votes: 5,
+        replies: [
+          { id: '2-1', author: 'TechnicalAnalyst', text: 'The RSI supports your thesis. Good call.', timeAgo: '2h', votes: 4 },
+        ]
+      },
+      {
+        id: '3',
+        author: 'BTCMaxi',
+        text: 'Historical data suggests we are in accumulation phase. Long term bullish. Predicting >10% by Friday.',
+        timeAgo: '5h',
+        votes: 8,
+        replies: [
+          { id: '3-1', author: 'DataDriven', text: 'Can you share which historical patterns you are referencing?', timeAgo: '4h', votes: 2 },
+          { id: '3-2', author: 'BTCMaxi', text: 'Looking at 2020 Q4 and 2023 Q1 patterns. Very similar setups.', timeAgo: '3h', votes: 5 },
+          { id: '3-3', author: 'ChartGuru', text: 'I see the similarity but volume profile is different this time.', timeAgo: '2h', votes: 1 },
+        ]
+      },
     ],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(64500, 800, 50),
   },
   {
     id: '2',
@@ -61,6 +117,7 @@ export const mockPredictions: Prediction[] = [
       { id: '4', author: 'ETHInvestor', text: 'Layer 2 scaling is the key to mass adoption. Very optimistic about this.', timeAgo: '2h', votes: 7 },
     ],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(3200, 45, 15),
   },
   {
     id: '3',
@@ -88,6 +145,7 @@ export const mockPredictions: Prediction[] = [
     comments: [],
     lockedDate: 'Apr 22, 2024 at 4:00pm',
     createdAt: new Date('2024-04-16'),
+    priceData: generatePriceData(145, 5, -0.5),
   },
   {
     id: '4',
@@ -115,6 +173,7 @@ export const mockPredictions: Prediction[] = [
     ],
     comments: [],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(175, 2.5, 0.3),
   },
   {
     id: '5',
@@ -142,6 +201,7 @@ export const mockPredictions: Prediction[] = [
     ],
     comments: [],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(185, 4, -0.2),
   },
   {
     id: '6',
@@ -169,6 +229,7 @@ export const mockPredictions: Prediction[] = [
     ],
     comments: [],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(1.0825, 0.008, 0.0002),
   },
   {
     id: '7',
@@ -195,5 +256,6 @@ export const mockPredictions: Prediction[] = [
     ],
     comments: [],
     createdAt: new Date('2024-04-23'),
+    priceData: generatePriceData(1.2650, 0.007, -0.0001),
   },
 ];

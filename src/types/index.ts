@@ -22,6 +22,13 @@ export interface Comment {
   text: string;
   timeAgo: string;
   votes: number;
+  replies?: Comment[];
+}
+
+export interface StockDataPoint {
+  date: string;
+  price: number;
+  time?: string;
 }
 
 export interface Prediction {
@@ -43,4 +50,5 @@ export interface Prediction {
   comments: Comment[];
   lockedDate?: string;
   createdAt: Date;
+  priceData?: StockDataPoint[];
 }

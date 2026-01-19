@@ -49,7 +49,12 @@ export const VoteModal = ({ isOpen, onClose, voteType, ticker }: VoteModalProps)
       return;
     }
 
-    // TODO: Submit vote to backend
+    if (!reasoning.trim()) {
+      alert('Please provide your reasoning for this prediction');
+      return;
+    }
+
+    // TODO: Submit vote to backend and post reasoning as comment
     console.log({
       ticker,
       direction: voteType,
@@ -58,7 +63,7 @@ export const VoteModal = ({ isOpen, onClose, voteType, ticker }: VoteModalProps)
       reasoning,
     });
 
-    alert(`Vote submitted: ${voteType.toUpperCase()} ${selectedPercent} by ${selectedDay}`);
+    alert(`Vote submitted: ${voteType.toUpperCase()} ${selectedPercent} by ${selectedDay}\n\nYour reasoning has been posted to Community Discussion.`);
     onClose();
     setSelectedPercent('');
     setSelectedDay('');
@@ -195,8 +200,8 @@ export const VoteModal = ({ isOpen, onClose, voteType, ticker }: VoteModalProps)
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
-              Your Analysis
-              <span className="text-xs text-gray-500 font-normal">(Optional)</span>
+              Your Reasoning
+              <span className="text-xs text-danger font-normal">(Required)</span>
             </label>
             <div className="relative">
               <textarea
@@ -272,9 +277,9 @@ export const VoteModal = ({ isOpen, onClose, voteType, ticker }: VoteModalProps)
           </button>
           <button
             onClick={handleSubmit}
-            disabled={!selectedPercent || !selectedDay}
+            disabled={!selectedPercent || !selectedDay || !reasoning.trim()}
             className={`relative flex-1 px-6 py-3.5 rounded-xl font-bold text-white transition-all duration-200 overflow-hidden group ${
-              selectedPercent && selectedDay
+              selectedPercent && selectedDay && reasoning.trim()
                 ? voteType === 'up'
                   ? 'bg-gradient-to-r from-success to-green-500 hover:shadow-2xl hover:shadow-success/40 hover:scale-105'
                   : 'bg-gradient-to-r from-danger to-red-500 hover:shadow-2xl hover:shadow-danger/40 hover:scale-105'
