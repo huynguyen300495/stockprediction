@@ -13,13 +13,11 @@ interface YesNoBarProps {
 
 export const YesNoBar = ({ yesPercent, yesVotes, noPercent, noVotes, ticker = 'ASSET' }: YesNoBarProps) => {
   const { isAuthenticated } = useAuth();
-  const [selectedVote, setSelectedVote] = useState<'yes' | 'no' | null>(null);
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [modalVoteType, setModalVoteType] = useState<'up' | 'down'>('up');
 
   const handleVote = (vote: 'yes' | 'no') => {
-    setSelectedVote(vote);
     setModalVoteType(vote === 'yes' ? 'up' : 'down');
 
     // Check if user is authenticated
